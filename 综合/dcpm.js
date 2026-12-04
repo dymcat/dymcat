@@ -1,7 +1,7 @@
 if(rep.type=="html"){
 	rep.body=function(list){
 		var html='<table width="100%" border=1 style="border-collapse:collapse;"><thead>';
-		html+='<tr><th style="border:none;"><input type="text" style="text-align:center;width:100%;height:30;"/></th><th style="border:none;"><select style="text-align:center;width:100%;height:30;"><option value="latest">最新版</option><option value="version">获取版本列表</option></select></th><th style="border:none;"><button style="width:100%;height:30;" onclick="add(this);">安装</button></th></tr>';
+		html+='<tr><th style="border:none;"><input type="text" style="text-align:center;width:100%;height:30;"/></th><th style="border:none;"><select style="text-align:center;width:100%;height:30;"><option value="">最新版</option><option value="version">获取版本列表</option></select></th><th style="border:none;"><button style="width:100%;height:30;" onclick="add(this);">安装</button></th></tr>';
 		html+='<tr><th width="45%">名称</th><th width="45%">版本</th><th>操作</th></tr>';
 		html+='</thead><tbody>';
 		list.forEach(function(item){
@@ -11,7 +11,7 @@ if(rep.type=="html"){
 		html+='<script>'+`
 			var page=location.pathname.replace(/^.*\\/|\\.html$/g,"");
 			document.querySelector("table thead th input").onchange=function(event){
-				document.querySelector("table thead th select").innerHTML='<option value="latest">最新版</option><option value="version">获取版本列表</option>';
+				document.querySelector("table thead th select").innerHTML='<option value="">最新版</option><option value="version">获取版本列表</option>';
 			};
 			document.querySelector("table thead th select").onchange=function(){
 				if(this.value!="version"||document.querySelector("table thead th input").value.trim()==""){return;}
