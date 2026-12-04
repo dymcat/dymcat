@@ -13,7 +13,7 @@ update_user_name:"update_user_name",
 rows:`
 <tr hide="列表,查询,新增"><th>用户ID</th><td><input type="number" name="\${window.primary}" readonly placeholder="用户ID"/></td></tr>
 <tr><th>用户名</th><td><input type="text" name="sign" required placeholder="请输入用户名"/></td></tr>
-<tr hide="列表,查询"><th>密码</th><td><input type="password" name="pwd" required placeholder="请输入密码"/></td></tr>
+<tr hide="列表,查询,新增,编辑"><th>密码</th><td><input type="password" name="pwd" required placeholder="请输入密码"/></td></tr>
 <tr><th>姓名</th><td><input type="text" name="name" placeholder="请输入姓名"/></td></tr>
 <tr><th>性别</th><td><select name="sex" dict="user$sex"></select></td></tr>
 <tr><th>生日</th><td><input type="date" name="birth"/></td></tr>

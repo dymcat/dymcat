@@ -1,10 +1,10 @@
 globalThis.$menu$={
-logo:{name:"呆猫网",href:"https://dymcat.github.io/favicon.ico"},
+logo:{name:"呆猫",href:"https://avatars.githubusercontent.com/u/131513661"},
 head:[
 {name:"退出登录",href:"/signout.html"},
 {name:"重置密码",href:"/signpwd.html",apis:"post:/signpwd.json"},
 {name:"首页",href:"/index.html"},
-{name:"GitHub",href:"https://dymcat.github.io"},
+{name:"GitHub",href:"https://github.com/dymcat/dymcat"},
 {name:"更多",list:[
 {name:"Web",href:"/web.html"},
 {type:"hr"},
