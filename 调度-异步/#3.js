@@ -1,0 +1,1 @@
+global.into("#3#asyn.js",{console:false,sqlite:false});

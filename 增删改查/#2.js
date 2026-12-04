@@ -1,0 +1,1 @@
+global.into("#2#reset.js");

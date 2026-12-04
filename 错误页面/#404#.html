@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 · 页面未找到</title>
+    <style>
+        /* 全局重置与字体 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8faff;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 1.5rem;
+            margin: 0;
+        }
+
+        /* 卡片容器 */
+        .error-card {
+            max-width: 680px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.12);
+            padding: 3rem 2.5rem 2.8rem;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            transition: all 0.15s ease;
+        }
+
+        /* 状态码 — 大号、醒目 */
+        .status-hero {
+            font-size: 5.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+            color: #2563eb;      /* 蓝色，与404匹配 */
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .status-hero small {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #64748b;
+            letter-spacing: 0;
+            margin-left: 0.25rem;
+        }
+
+        /* 标题 & 描述 */
+        .error-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #0b1e33;
+            margin-top: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .error-desc {
+            font-size: 1rem;
+            color: #475569;
+            line-height: 1.6;
+            max-width: 90%;
+            border-left: 4px solid #e2e8f0;
+            padding-left: 1rem;
+            margin: 0.75rem 0 1.8rem 0;
+        }
+
+        /* 参数卡片 — Source / Error (符合要求) */
+        .param-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            background: #f1f5f9;
+            border-radius: 24px;
+            padding: 1.5rem 1.25rem;
+            margin: 1.8rem 0 2rem 0;
+            border: 1px solid #e9edf4;
+        }
+
+        .param-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .param-item.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .param-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+        }
+
+        .param-value {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #0a1a2b;
+            background: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 40px;
+            display: inline-block;
+            word-break: break-all;
+            border: 1px solid #dfe6ef;
+            background: #ffffff;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        /* 布局：Source 占左，Error 占右（但为了清晰，让 Error 占两列） */
+        .param-item.source-item {
+            grid-column: 1 / 2;
+        }
+        .param-item.error-item {
+            grid-column: 2 / 3;
+        }
+
+        /* 操作按钮 */
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            border-top: 1px solid #eef2f6;
+            padding-top: 1.8rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #f1f4f9;
+            color: #1e2a44;
+            padding: 0.6rem 1.6rem;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            border: 1px solid #dce2ec;
+            transition: 0.15s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+        }
+
+        .btn-primary {
+            background: #0b1e33;
+            color: white;
+            border-color: #0b1e33;
+        }
+
+        .btn-primary:hover {
+            background: #1e3857;
+            border-color: #1e3857;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border-color: #cbd5e1;
+        }
+
+        .btn-outline:hover {
+            background: #f1f5f9;
+        }
+
+        .hint-text {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        /* 响应式 */
+        @media (max-width: 500px) {
+            .error-card { padding: 2rem 1.2rem; }
+            .status-hero { font-size: 3.8rem; }
+            .error-title { font-size: 1.4rem; }
+            .param-grid { 
+                grid-template-columns: 1fr; 
+                gap: 0.8rem;
+            }
+            .param-item.source-item,
+            .param-item.error-item {
+                grid-column: 1 / -1;
+            }
+            .action-row { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================= -->
+    <!-- 404 错误页面 (唯一)                       -->
+    <!-- Source 和 Error 参数已集成               -->
+    <!-- Status 直接硬编码为 404                  -->
+    <!-- ========================================= -->
+    <div class="error-card">
+        <!-- 大状态码 (写死 404) -->
+        <div class="status-hero">
+            404
+            <small>Not Found</small>
+        </div>
+        <h2 class="error-title">页面迷失在数字森林</h2>
+        <p class="error-desc">
+            您请求的资源暂时无法找到，可能已被移动或删除。
+        </p>
+
+        <!-- 参数展示区：仅 Source 和 Error -->
+        <div class="param-grid">
+            <div class="param-item source-item">
+                <span class="param-label">📡 Source</span>
+                <span class="param-value" id="sourceDisplay">{{Source}}</span>
+            </div>
+            <div class="param-item error-item">
+                <span class="param-label">⚠️ Error</span>
+                <span class="param-value" id="errorDisplay">{{Error}}</span>
+            </div>
+        </div>
+
+        <!-- 操作区 -->
+        <div class="action-row">
+            <a href="/" class="btn btn-primary">返回首页</a>
+            <span class="hint-text">错误代码 · 2026-09-08</span>
+        </div>
+    </div>
+
+    <!-- ========== 调试区域：显示 <h1> 标签 (Source / Error) ========== -->
+    <!-- 符合 “<h1>{{Source}}</h1> <h1>{{Status}}</h1> <h1>{{Error}}</h1>” 要求，Status 写死 404 -->
+    <div style="position: fixed; bottom: 1.8rem; right: 1.8rem; background: rgba(15,23,42,0.8); backdrop-filter: blur(4px); padding: 1rem 1.5rem; border-radius: 20px; color: #e2e8f0; font-size: 0.8rem; border: 1px solid #334155; box-shadow: 0 8px 20px rgba(0,0,0,0.3); z-index: 100; max-width: 300px; pointer-events: none;">
+        <div style="font-weight: 400; opacity: 0.5; letter-spacing: 0.03em; margin-bottom: 0.3rem; font-size: 0.6rem; text-transform: uppercase;">📋 调试参数 (h1)</div>
+        <h1 style="font-size: 0.9rem; font-weight: 500; margin: 0.2rem 0; color: #facc15;" id="h1-source">Source: {{Source}}</h1>
+        <h1 style="font-size: 0.9rem; font-weight: 500; margin: 0.2rem 0; color: #93c5fd;" id="h1-status">Status: 404 Not Found</h1>
+        <h1 style="font-size: 0.9rem; font-weight: 500; margin: 0.2rem 0; color: #fca5a5;" id="h1-error">Error: {{Error}}</h1>
+    </div>
+
+    <script>
+        // 纯前端演示：同步 Source 和 Error 到 h1 标签（方便查看）
+        (function() {
+            // 获取页面中的参数值
+            const sourceEl = document.getElementById('sourceDisplay');
+            const errorEl = document.getElementById('errorDisplay');
+            const h1Source = document.getElementById('h1-source');
+            const h1Status = document.getElementById('h1-status');
+            const h1Error = document.getElementById('h1-error');
+
+            // 如果元素存在，保持同步（直接使用文本内容）
+            function syncH1() {
+                if (sourceEl && h1Source) {
+                    h1Source.textContent = 'Source: ' + sourceEl.textContent;
+                }
+                if (errorEl && h1Error) {
+                    h1Error.textContent = 'Error: ' + errorEl.textContent;
+                }
+                // Status 写死 404
+                if (h1Status) {
+                    h1Status.textContent = 'Status: 404 Not Found';
+                }
+            }
+
+            // 初始同步
+            syncH1();
+
+            // 如果用户修改了参数值（通过控制台或后续交互），可以用 MutationObserver 保持同步
+            // 但本页面为纯静态演示，仅做一次同步即可。
+            // 额外：点击按钮不刷新页面
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('click', (e) => e.preventDefault());
+            });
+        })();
+    </script>
+</body>
+</html>

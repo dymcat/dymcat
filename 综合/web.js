@@ -1,0 +1,1 @@
+if(rep.type=="html"){rep.path=rep.dir+rep.name+"."+rep.type;}

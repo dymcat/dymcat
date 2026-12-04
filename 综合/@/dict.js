@@ -1,0 +1,19 @@
+globalThis.$dict$={
+是否:[
+	{value:"0",text:"否"},
+	{value:"1",text:"是"},
+],
+状态:[
+	{value:"0",text:"停用"},
+	{value:"1",text:"启用"},
+],
+user$sex:[
+	{value:"女",text:"女"},
+	{value:"男",text:"男"},
+],
+user$role:[
+	{value:"newer",text:"新人"},
+	{value:"coder",text:"码农"},
+	{value:"admin",text:"管理员"},
+],
+};

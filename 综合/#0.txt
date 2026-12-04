@@ -1,0 +1,3 @@
+>>"root"|"sys"
+@@>>"cwd"/"key"
+/第\d+期/>>"cwd"/"key"|"root"/"key"

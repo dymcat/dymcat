@@ -1,0 +1,1 @@
+global.into("#1#console.big.js",{root:""});

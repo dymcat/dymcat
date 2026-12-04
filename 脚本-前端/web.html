@@ -1,0 +1,76 @@
+<html>
+<head>
+<style>
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;}
+table{border-collapse:collapse;width:100%;}
+th,td{padding:0;}
+textarea{resize:none;width:100vw;height:45vh;}
+center{overflow:auto;width:100vw;height:45vh;padding:0 1px 1px 2px;}
+</style>
+</head>
+<body>
+<table height="100%">
+<tr><th colspan=2>Web</th></tr>
+<tr><th colspan=2><textarea></textarea></th></tr>
+<tr><th align="left">
+<label><input type="radio" name="mode" value="js" checked/>js</label>
+&emsp;<label><input type="radio" name="mode" value="html"/>html</label>
+</th><th align="right"><button>执行</button></th></tr>
+<tr><th colspan=2><center></center></th></tr>
+</table>
+</body>
+<script>
+var textarea=document.querySelector("textarea");
+var center=document.querySelector("center");
+document.querySelector("button").onclick=function(){
+	var mode=document.querySelector("input[name=mode]:checked").value;
+	var code=(textarea.value.substring(textarea.selectionStart,textarea.selectionEnd)||textarea.value).trim();
+	if(code==""){
+		center.innerHTML=`<b>☹ 请先输入${mode.toUpperCase()}代码</b>`;
+		center.style.color="red";
+		return;
+	}
+	if(mode=="js"){
+		try{
+			var list=[];
+			function push(args,type){
+				var map={type:type,data:Array.prototype.slice.call(args).map(function(item){
+					try{
+						if(typeof(item)=="function"){item=item();}
+						if(Array.isArray(item)||Object.prototype.toString.call(item)=="[object Object]"){item=JSON.stringify(item);}
+						return (item+"").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+					}catch(e){
+						map.type="error";
+						return e;
+					}
+				}).join(" ")};
+				list.push(map);
+			}
+			list.push({type:"result",data:new Function("console",code)({
+				log:function(){push(arguments,"log");},
+				debug:function(){push(arguments,"debug");},
+				trace:function(){push(arguments,"trace");},
+				info:function(){push(arguments,"info");},
+				warn:function(){push(arguments,"warn");},
+				error:function(){push(arguments,"error");},
+			})});
+			center.innerHTML=function(list){
+				var html="<table border=1>";
+				list.forEach(function(item){
+					if(item.type!="result"||item.data!=undefined){html+=`<tr><td style="color:${item.type=='error'?'red':item.type=='warn'?'orange':item.type=='info'?'lime':item.type=='trace'?'cyan':item.type=='debug'?'blue':''};">${item.data}</td></tr>`;}
+				});
+				html+="</table>";
+				return html;
+			}(list);
+			list=null;
+		}catch(e){
+			center.innerHTML="<b>✗ "+e+"</b>";
+			center.style.color="red";
+		}
+	}else if(mode=="html"){
+		center.innerHTML=`<iframe src="data:text/html;charset=utf-8,${encodeURIComponent(code)}" width="100%" height="100%" frameBorder=0></iframe>`;
+	}
+};
+</script>
+</html>

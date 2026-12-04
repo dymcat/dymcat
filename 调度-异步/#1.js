@@ -1,0 +1,1 @@
+global.into("#1#asyn.big.js",{print:true,dead:1000*19,idle:1000*60*29,root:global.SYS+"/system.big.js"});

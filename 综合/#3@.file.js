@@ -1,0 +1,1 @@
+global.into("#3@modified.js");

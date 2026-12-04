@@ -1,0 +1,1 @@
+if((rep.name=="signin"||rep.name=="signup")&&rep.current_session_user){global.session("current_session_user",rep.current_session_user);}

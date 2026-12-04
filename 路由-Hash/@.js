@@ -1,0 +1,1 @@
+rep.path=global.have(rep.dir+rep.name+"."+rep.type)?rep.dir+rep.name+"."+rep.type:global.have(rep.dir+"router.hash.html")?rep.dir+"router.hash.html":global.SYS+"/router.hash.html";

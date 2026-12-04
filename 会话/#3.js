@@ -1,0 +1,1 @@
+global.into("#3#session.js",{name:"session",max_age:60*60});

@@ -1,0 +1,46 @@
+<html>
+<head>
+<meta charset="UTF-8"/>
+<link href="/@/oat.min.css" rel="stylesheet"/>
+<link href="/@/oat.theme.css" rel="stylesheet"/>
+<script src="/@/oat.min.js" defer></script>
+<style>
+html,body{margin:0;height:100%;}
+center div{overflow:auto;width:100%;height:100%;font-size:0;}
+center div span{position:relative;}
+center div span img{width:200px;height:200px;}
+center div span input{position:absolute;bottom:0;left:0;width:100%;height:auto;padding:0 0 0 4px;border:none;background:rgba(128,128,128,0.5);}
+</style>
+</head>
+<body>
+<center>
+<div></div>
+</center>
+</body>
+<script>
+var path=location.pathname.replace(/^.*\/|\.html$/g,"");
+var where={};
+for(var [key,value] of new URLSearchParams(location.search)){
+	if(key.charAt(0)!="@"){where[key]=value;}
+}
+function list(){
+	fetch(path+".json",{method:"POST",body:JSON.stringify({where:where}),headers:{
+		"Content-Type":"application/json",
+	},}).then(function(response){
+		return response.json();
+	}).then(function(data){
+		document.querySelector("center div").innerHTML=data.map(function(item){
+			return `
+				<span>
+					<img src="${item.path}"/>
+					<input type="text" value="${item.name}" readonly/>
+				</span>
+			`;
+		}).join("");
+	}).catch(function(error){
+		console.error(error);
+	});
+}
+list();
+</script>
+</html>

@@ -1,0 +1,148 @@
+<html>
+<head>
+<meta charset="UTF-8"/>
+<link href="/@/oat.min.css" rel="stylesheet"/>
+<link href="/@/oat.theme.css" rel="stylesheet"/>
+<script src="/@/oat.min.js" defer></script>
+<style>
+html,body{margin:0;height:100%;}
+table{width:100%;height:100%;}
+table th{text-align:center;}
+table th div{overflow:auto;width:100%;height:100%;font-size:0;}
+table th div span{position:relative;}
+table th div span img{width:200px;height:200px;}
+table th div span input{position:absolute;bottom:0;left:0;width:100%;height:auto;padding:0 0 0 4px;border:none;background:rgba(128,128,128,0.5);}
+table th div span a{position:absolute;bottom:1px;right:4px;font-size:16px;text-decoration:none;cursor:pointer;}
+</style>
+</head>
+<body>
+<table>
+<tr><th height="1">
+<button style="position:relative;overflow:hidden;">上传图片<input type="file" accept="image/*" multiple style="position:absolute;top:0;left:0;opacity:0;" onchange="add(this.files);"/></button>
+<button style="display:none;" onclick="sort();">保存排序</button>
+</th></tr>
+<tr><th>
+<div></div>
+</th></tr>
+</table>
+</body>
+<script src="/@/lang/<lang>.js"></script>
+<script src="/@/tool.big.js"></script>
+<script src="/@/Sortable.min.js"></script>
+<script>
+var path=location.pathname.replace(/^.*\/|\.html$/g,"");
+var where={};
+for(var [key,value] of new URLSearchParams(location.search)){
+	if(key.charAt(0)!="@"){where[key]=value;}
+}
+function list(){
+	document.querySelector("table th button:last-of-type").style.display="none";
+	fetch(path+".json",{method:"POST",body:JSON.stringify({where:where}),headers:{
+		"Content-Type":"application/json",
+	},}).then(function(response){
+		return response.json();
+	}).then(function(data){
+		document.querySelector("table th div").innerHTML=data.map(function(item){
+			return `
+				<span id="${item.id}">
+					<img src="${item.path}" class="drag-handle"/>
+					<input type="text" value="${item.name}" onchange="edit(this);"/>
+					<a onclick="drop(this);">✕</a>
+				</span>
+			`;
+		}).join("");
+	}).catch(function(error){
+		console.error(error);
+		alert("获取图片列表失败");
+	});
+}
+list();
+var add_submit_flag=false;
+function add(files){
+	if(add_submit_flag){return;}
+	if(files.length==0){alert("没有选中任何图片");return;}
+	var data=new FormData();
+	for(var key in where){
+		data.append(key,where[key]);
+	}
+	for(var i=0;i<files.length;i++){
+		data.append("path",files[i]);
+	}
+	add_submit_flag=true;
+	fetch(path+".json",{method:"PATCH",body:data,}).then(function(response){
+		return response.json();
+	}).then(function(data){
+		if(typeof(data)=="number"&&data>0){
+			list();
+		}else{
+			alert("上传图片后，返回数据有误");
+		}
+	}).catch(function(error){
+		console.error(error);
+		alert("上传图片失败");
+	}).finally(function(){
+		add_submit_flag=false;
+	});
+	data=null;
+}
+function edit(that){
+	fetch(path+".json",{method:"PUT",body:JSON.stringify({id:that.parentNode.id,name:that.value}),headers:{
+		"Content-Type":"application/json",
+	},}).then(function(response){
+		return response.json();
+	}).then(function(data){
+		if(typeof(data)=="number"&&data>0){
+			list();
+		}else{
+			alert("图片重命名后，返回数据有误");
+		}
+	}).catch(function(error){
+		console.error(error);
+		alert("图片重命名失败");
+	});
+}
+function drop(that){
+	fetch(path+".json",{method:"DELETE",body:JSON.stringify({id:that.parentNode.id}),headers:{
+		"Content-Type":"application/json",
+	},}).then(function(response){
+		return response.json();
+	}).then(function(data){
+		if(typeof(data)=="number"&&data>0){
+			list();
+		}else{
+			alert("删除图片后，返回数据有误");
+		}
+	}).catch(function(error){
+		console.error(error);
+		alert("删除图片失败");
+	});
+}
+function sort(){
+	fetch(path+".json",{method:"PUT",body:JSON.stringify(Array.from(document.querySelectorAll("table th div span")).map(function(item,index){
+		return {id:item.id,sort:index+1};
+	})),headers:{
+		"Content-Type":"application/json",
+	},}).then(function(response){
+		return response.json();
+	}).then(function(data){
+		if(typeof(data)=="number"&&data>0){
+			alert("已保存拖拽排序数据");
+		}else{
+			alert("保存拖拽排序数据后，返回数据有误");
+		}
+		list();
+	}).catch(function(error){
+		console.error(error);
+		alert("保存拖拽排序数据失败");
+		list();
+	});
+}
+new window.Sortable(document.querySelector("table th div"),{
+	handle:".drag-handle",
+	animation:150,
+	onEnd:function(){
+		document.querySelector("table th button:last-of-type").style.display="inline";
+	},
+});
+</script>
+</html>

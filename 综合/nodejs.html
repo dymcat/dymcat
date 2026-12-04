@@ -1,0 +1,62 @@
+<html>
+<head>
+<style>
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;}
+table{border-collapse:collapse;width:100%;}
+th,td{padding:0;}
+textarea{resize:none;width:100vw;height:45vh;}
+center{overflow:auto;width:100vw;height:45vh;padding:0 1px 1px 2px;}
+</style>
+</head>
+<body>
+<table height="100%">
+<tr><th colspan=2><textarea></textarea></th></tr>
+<tr><th align="left">NodeJS</th><th align="right"><button>执行</button></th></tr>
+<tr><th colspan=2><center></center></th></tr>
+</table>
+</body>
+<script>
+var textarea=document.querySelector("textarea");
+var center=document.querySelector("center");
+var run_submit_flag=false;
+document.querySelector("button").onclick=function(){
+	if(run_submit_flag){return;}
+	var code=(textarea.value.substring(textarea.selectionStart,textarea.selectionEnd)||textarea.value).trim();
+	if(code==""){
+		center.innerHTML="<b>☹ 请先输入NodeJS代码</b>";
+		center.style.color="red";
+		return;
+	}
+	center.innerHTML="<b>♻ 正在执行NodeJS代码，请稍后……</b>";
+	center.style.color="blue";
+	run_submit_flag=true;
+	fetch(location.pathname.replace(/^.*\/|\.html$/g,"")+".json",{
+		method:"POST",
+		body:JSON.stringify({code:code}),
+		headers:{"Content-Type":"application/json"},
+	}).then(function(response){
+		return response.json();
+	}).then(function(result){
+		if(result.error){
+			center.innerHTML="<b>✗ "+result.error+"</b>";
+			center.style.color="red";
+		}else{
+			center.innerHTML=function(list){
+				var html="<table border=1>";
+				list.forEach(function(item){
+					if(item.type!="result"||item.data!=undefined){html+=`<tr><td style="color:${item.type=='error'?'red':item.type=='warn'?'orange':item.type=='info'?'lime':item.type=='trace'?'cyan':item.type=='debug'?'blue':''};">${item.data}</td></tr>`;}
+				});
+				html+="</table>";
+				return html;
+			}(result);
+		}
+	}).catch(function(error){
+		center.innerHTML="<b>✗ "+error+"</b>";
+		center.style.color="red";
+	}).finally(function(){
+		run_submit_flag=false;
+	});
+};
+</script>
+</html>

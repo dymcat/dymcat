@@ -1,0 +1,9 @@
+console.log("<<<<<<<<<<");
+console.log("global.SYS",global.SYS);
+console.log("root",root);
+console.log("process.cwd()",process.cwd());
+console.log("process.execPath",process.execPath);
+console.log("process.pid",process.pid);
+console.log("req",req);
+console.log("rep",rep);
+console.log(">>>>>>>>>>");

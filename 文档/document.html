@@ -1,0 +1,315 @@
+<html>
+<head>
+<meta charset="UTF-8"/>
+<style>
+body{font-family:Verdana,Arial,Helvetica,sans-serif;}
+table{width:100%;text-align:center;border-collapse:collapse;}
+th,td{padding:5px;border:solid 1px LightBlue;}
+th{background-color:LightCyan;}
+</style>
+<script src="/@/tool.big.js"></script>
+</head>
+<body>
+<button onclick="printPDF(document.querySelector('table'));">打印</button>
+<button onclick="exportCSV(Array.from(document.querySelectorAll('table tr')).map(function(item){return Array.from(item.querySelectorAll('th,td')).map(function(item){return item.innerText;});}),'ASCII控制字符');">导出</button>
+<button style="position:relative;overflow:hidden;">导入<input type="file" accept=".csv,text/csv" style="position:absolute;top:0;left:0;opacity:0;" onchange="importCSV(this.files,function(list){console.table(list);});"/></button>
+<table>
+<thead>
+<tr valign="bottom">
+<th>二进制</th>
+<th>十进制</th>
+<th>十六进制</th>
+<th>缩写</th>
+<th>可以显示的表示法</th>
+<th>名称,意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0000&nbsp;0000</td>
+<td align="center">0</td>
+<td align="center">00</td>
+<td align="center">NUL</td>
+<td align="center" class="xianshi">␀</td>
+<td>
+"空字符"
+,
+"Null"
+</td>
+</tr>
+<tr>
+<td>0000&nbsp;0001</td>
+<td align="center">1</td>
+<td align="center">01</td>
+<td align="center">SOH</td>
+<td align="center" class="xianshi">␁</td>
+<td>标题开始</td>
+</tr>
+<tr>
+<td>0000&nbsp;0010</td>
+<td align="center">2</td>
+<td align="center">02</td>
+<td align="center">STX</td>
+<td align="center" class="xianshi">␂</td>
+<td>本文开始</td>
+</tr>
+<tr>
+<td>0000&nbsp;0011</td>
+<td align="center">3</td>
+<td align="center">03</td>
+<td align="center">ETX</td>
+<td align="center" class="xianshi">␃</td>
+<td>本文结束</td>
+</tr>
+<tr>
+<td>0000&nbsp;0100</td>
+<td align="center">4</td>
+<td align="center">04</td>
+<td align="center">EOT</td>
+<td align="center" class="xianshi">␄</td>
+<td>传输结束</td>
+</tr>
+<tr>
+<td>0000&nbsp;0101</td>
+<td align="center">5</td>
+<td align="center">05</td>
+<td align="center">ENQ</td>
+<td align="center" class="xianshi">␅</td>
+<td>请求</td>
+</tr>
+<tr>
+<td>0000&nbsp;0110</td>
+<td align="center">6</td>
+<td align="center">06</td>
+<td align="center">ACK</td>
+<td align="center" class="xianshi">␆</td>
+<td>确认回应</td>
+</tr>
+<tr>
+<td>0000&nbsp;0111</td>
+<td align="center">7</td>
+<td align="center">07</td>
+<td align="center">BEL</td>
+<td align="center" class="xianshi">␇</td>
+<td>响铃</td>
+</tr>
+<tr>
+<td>0000&nbsp;1000</td>
+<td align="center">8</td>
+<td align="center">08</td>
+<td align="center">BS</td>
+<td align="center" class="xianshi">␈</td>
+<td>退格</td>
+</tr>
+<tr>
+<td>0000&nbsp;1001</td>
+<td align="center">9</td>
+<td align="center">09</td>
+<td align="center">HT</td>
+<td align="center" class="xianshi">␉</td>
+<td>水平定位符号</td>
+</tr>
+<tr>
+<td>0000&nbsp;1010</td>
+<td align="center">10</td>
+<td align="center">0A</td>
+<td align="center">LF</td>
+<td align="center" class="xianshi">␊</td>
+<td>换行键</td>
+</tr>
+<tr>
+<td>0000&nbsp;1011</td>
+<td align="center">11</td>
+<td align="center">0B</td>
+<td align="center">VT</td>
+<td align="center" class="xianshi">␋</td>
+<td>垂直定位符号</td>
+</tr>
+<tr>
+<td>0000&nbsp;1100</td>
+<td align="center">12</td>
+<td align="center">0C</td>
+<td align="center">FF</td>
+<td align="center" class="xianshi">␌</td>
+<td>换页键</td>
+</tr>
+<tr>
+<td>0000&nbsp;1101</td>
+<td align="center">13</td>
+<td align="center">0D</td>
+<td align="center">CR</td>
+<td align="center" class="xianshi">␍</td>
+<td>归位键</td>
+</tr>
+<tr>
+<td>0000&nbsp;1110</td>
+<td align="center">14</td>
+<td align="center">0E</td>
+<td align="center">SO</td>
+<td align="center" class="xianshi">␎</td>
+<td>
+"取消变换"
+,
+"Shift out"
+</td>
+</tr>
+<tr>
+<td>0000&nbsp;1111</td>
+<td align="center">15</td>
+<td align="center">0F</td>
+<td align="center">SI</td>
+<td align="center" class="xianshi">␏</td>
+<td>
+"启用变换"
+,
+"Shift in"
+</td>
+</tr>
+<tr>
+<td>0001&nbsp;0000</td>
+<td align="center">16</td>
+<td align="center">10</td>
+<td align="center">DLE</td>
+<td align="center" class="xianshi">␐</td>
+<td>跳出数据通讯</td>
+</tr>
+<tr>
+<td>0001&nbsp;0001</td>
+<td align="center">17</td>
+<td align="center">11</td>
+<td align="center">DC1</td>
+<td align="center" class="xianshi">␑</td>
+<td>
+"设备控制一"
+,
+"XON,启用软件速度控制"
+</td>
+</tr>
+<tr>
+<td>0001&nbsp;0010</td>
+<td align="center">18</td>
+<td align="center">12</td>
+<td align="center">DC2</td>
+<td align="center" class="xianshi">␒</td>
+<td>设备控制二</td>
+</tr>
+<tr>
+<td>0001&nbsp;0011</td>
+<td align="center">19</td>
+<td align="center">13</td>
+<td align="center">DC3</td>
+<td align="center" class="xianshi">␓</td>
+<td>
+"设备控制三"
+,
+"XOFF,停用软件速度控制"
+</td>
+</tr>
+<tr>
+<td>0001&nbsp;0100</td>
+<td align="center">20</td>
+<td align="center">14</td>
+<td align="center">DC4</td>
+<td align="center" class="xianshi">␔</td>
+<td>设备控制四</td>
+</tr>
+<tr>
+<td>0001&nbsp;0101</td>
+<td align="center">21</td>
+<td align="center">15</td>
+<td align="center">NAK</td>
+<td align="center" class="xianshi">␕</td>
+<td>确认失败回应</td>
+</tr>
+<tr>
+<td>0001&nbsp;0110</td>
+<td align="center">22</td>
+<td align="center">16</td>
+<td align="center">SYN</td>
+<td align="center" class="xianshi">␖</td>
+<td>同步用暂停</td>
+</tr>
+<tr>
+<td>0001&nbsp;0111</td>
+<td align="center">23</td>
+<td align="center">17</td>
+<td align="center">ETB</td>
+<td align="center" class="xianshi">␗</td>
+<td>区块传输结束</td>
+</tr>
+<tr>
+<td>0001&nbsp;1000</td>
+<td align="center">24</td>
+<td align="center">18</td>
+<td align="center">CAN</td>
+<td align="center" class="xianshi">␘</td>
+<td>取消</td>
+</tr>
+<tr>
+<td>0001&nbsp;1001</td>
+<td align="center">25</td>
+<td align="center">19</td>
+<td align="center">EM</td>
+<td align="center" class="xianshi">␙</td>
+<td>连接介质中断</td>
+</tr>
+<tr>
+<td>0001&nbsp;1010</td>
+<td align="center">26</td>
+<td align="center">1A</td>
+<td align="center">SUB</td>
+<td align="center" class="xianshi">␚</td>
+<td>替换</td>
+</tr>
+<tr>
+<td>0001&nbsp;1011</td>
+<td align="center">27</td>
+<td align="center">1B</td>
+<td align="center">ESC</td>
+<td align="center" class="xianshi">␛</td>
+<td>跳出</td>
+</tr>
+<tr>
+<td>0001&nbsp;1100</td>
+<td align="center">28</td>
+<td align="center">1C</td>
+<td align="center">FS</td>
+<td align="center" class="xianshi">␜</td>
+<td>文件分割符</td>
+</tr>
+<tr>
+<td>0001&nbsp;1101</td>
+<td align="center">29</td>
+<td align="center">1D</td>
+<td align="center">GS</td>
+<td align="center" class="xianshi">␝</td>
+<td>组群分隔符</td>
+</tr>
+<tr>
+<td>0001&nbsp;1110</td>
+<td align="center">30</td>
+<td align="center">1E</td>
+<td align="center">RS</td>
+<td align="center" class="xianshi">␞</td>
+<td>记录分隔符</td>
+</tr>
+<tr>
+<td>0001&nbsp;1111</td>
+<td align="center">31</td>
+<td align="center">1F</td>
+<td align="center">US</td>
+<td align="center" class="xianshi">␟</td>
+<td>单元分隔符</td>
+</tr>
+<tr>
+<td>0111&nbsp;1111</td>
+<td align="center">127</td>
+<td align="center">7F</td>
+<td align="center">DEL</td>
+<td align="center" class="xianshi">␡</td>
+<td>删除</td>
+</tr>
+</tbody>
+</table>
+</body>
+</html>

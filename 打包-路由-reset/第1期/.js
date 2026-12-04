@@ -1,0 +1,1 @@
+rep.body=`<h1>路由-Rest 首页</h1><h3>这个版本#2.js引入#2#reset.js之前，先将首页重置，确保rep.type==null即可</h3>`;

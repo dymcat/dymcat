@@ -1,0 +1,1 @@
+if(req.path=="/"&&rep.dir==""&&rep.name==""&&rep.type==null){req.path="/index";rep.name="index";}

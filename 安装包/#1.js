@@ -1,0 +1,1 @@
+global.into("#1#dcpm.big.js",{print:true,retry:5,npm:"https://registry.npmjs.org",root:root});

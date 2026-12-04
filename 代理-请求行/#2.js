@@ -1,0 +1,1 @@
+global.into("#2#proxy.min.js",{print:true,proxy:JSON.parse(global.utf8("#2#proxy.json"))});
